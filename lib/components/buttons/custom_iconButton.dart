@@ -1,0 +1,80 @@
+import 'package:comp_template/components/custom_spacing.dart';
+import 'package:comp_template/components/text/custom_text.dart';
+import 'package:flutter/material.dart';
+
+class CustomIconbutton extends StatelessWidget {
+  final IconData? icon;
+  final VoidCallback onTap;
+  final String text;
+  final Color? iconColor, foregroundColor, backgroundColor, splashColor;
+  final Color borderColor;
+  final double borderWidth, spacing, borderRadius, height, width, iconSize;
+  final FontWeight? fontWeight, iconWeight;
+  final bool useBorder, useDInfin;
+
+  const CustomIconbutton({
+    super.key,
+    required this.onTap,
+    required this.text,
+    this.icon,
+    this.iconColor,
+    this.foregroundColor,
+    this.backgroundColor,
+    this.splashColor,
+    this.fontWeight,
+    this.borderColor = Colors.black,
+    this.borderWidth = 1,
+    this.spacing = 8,
+    this.useBorder = false,
+    this.borderRadius = 16,
+    this.height = 14,
+    this.width = 8,
+    this.iconWeight,
+    this.useDInfin = false,
+    this.iconSize = 24,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      child: Ink(
+        width: useDInfin ? double.infinity : null,
+        decoration: BoxDecoration(
+          border: useBorder
+              ? Border.all(color: borderColor, width: borderWidth)
+              : null,
+          borderRadius: BorderRadius.circular(borderRadius),
+          color: backgroundColor,
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(borderRadius),
+          onTap: onTap,
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: height, horizontal: width),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Icon(
+                  icon,
+                  color: iconColor,
+                  fontWeight: iconWeight,
+                  size: iconSize,
+                ),
+                CustomSpacing(width: spacing),
+                CustomText(
+                  text: text,
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: foregroundColor,
+                    fontWeight: fontWeight,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
