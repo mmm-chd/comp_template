@@ -1,16 +1,20 @@
 import 'package:comp_template/components/custom_spacing.dart';
 import 'package:comp_template/components/text/custom_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 class CustomIconbutton extends StatelessWidget {
   final IconData? icon;
+  final String assetPath;
+  final double? iconWidth, iconHeight;
+  final BoxFit boxFit;
   final VoidCallback onTap;
   final String text;
   final Color? iconColor, foregroundColor, backgroundColor, splashColor;
   final Color borderColor;
   final double borderWidth, spacing, borderRadius, height, width, iconSize;
   final FontWeight? fontWeight, iconWeight;
-  final bool useBorder, useDInfin;
+  final bool useBorder, useDInfin, isCustom, useSvg;
 
   const CustomIconbutton({
     super.key,
@@ -32,11 +36,18 @@ class CustomIconbutton extends StatelessWidget {
     this.iconWeight,
     this.useDInfin = false,
     this.iconSize = 24,
+    this.isCustom = false,
+    this.useSvg = true,
+    this.assetPath = "",
+    this.boxFit = BoxFit.cover,
+    this.iconWidth,
+    this.iconHeight,
   });
 
   @override
   Widget build(BuildContext context) {
     return Material(
+      borderRadius: BorderRadius.circular(borderRadius),
       child: Ink(
         width: useDInfin ? double.infinity : null,
         decoration: BoxDecoration(
@@ -53,14 +64,29 @@ class CustomIconbutton extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: height, horizontal: width),
             child: Row(
               mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Icon(
-                  icon,
-                  color: iconColor,
-                  fontWeight: iconWeight,
-                  size: iconSize,
-                ),
+                isCustom
+                    ? useSvg
+                          ? SvgPicture.asset(
+                              assetPath,
+                              fit: boxFit,
+                              width: iconWidth,
+                              height: iconHeight,
+                            )
+                          : Image.asset(
+                              assetPath,
+                              fit: boxFit,
+                              width: iconWidth,
+                              height: iconHeight,
+                            )
+                    : Icon(
+                        icon,
+                        color: iconColor,
+                        fontWeight: iconWeight,
+                        size: iconSize,
+                      ),
                 CustomSpacing(width: spacing),
                 CustomText(
                   text: text,
