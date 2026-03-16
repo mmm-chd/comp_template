@@ -26,11 +26,6 @@ class CustomMultipleDropdown<T> extends StatefulWidget {
 
 class _MultiSelectGenericDropdownState<T>
     extends State<CustomMultipleDropdown<T>> {
-  bool _isSelected(T item) {
-    return widget.selectedItems.any(
-      (selected) => _compareItems(item, selected),
-    );
-  }
 
   bool _compareItems(T a, T b) {
     if (widget.compareItems != null) {
